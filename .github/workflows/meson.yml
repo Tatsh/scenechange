@@ -70,7 +70,7 @@ jobs:
       # discovery path that the Linux and Windows jobs do not.
       - name: 'Install dependencies'
         run: |
-          brew install ninja vapoursynth
+          brew install --overwrite ninja vapoursynth
           python -m pip install --upgrade meson
       - env:
           BUILD_TYPE: '${{ matrix.build-type }}'

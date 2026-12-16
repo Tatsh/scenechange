@@ -46,14 +46,14 @@ repos:
           - '--frozen'
         id: 'uv-sync'
     repo: 'https://github.com/astral-sh/uv-pre-commit'
-    rev: '0.13.15'
+    rev: '0.13.16'
   - hooks:
       - args:
           - '--fix'
         id: 'ruff-check'
       - id: 'ruff-format'
     repo: 'https://github.com/astral-sh/ruff-pre-commit'
-    rev: 'v0.17.7'
+    rev: 'v0.17.6'
   - hooks:
       - id: 'check-github-actions'
       - id: 'check-github-workflows'
@@ -112,11 +112,11 @@ repos:
   - hooks:
       - id: 'cspell'
     repo: 'https://github.com/streetsidesoftware/cspell-cli'
-    rev: 'v10.7.0'
+    rev: 'v10.5.0'
   - hooks:
       - id: 'clang-format'
         types_or:
           - 'c'
           - 'c++'
     repo: 'https://github.com/pre-commit/mirrors-clang-format'
-    rev: 'v23.1.5'
+    rev: 'v23.1.8'

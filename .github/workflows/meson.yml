@@ -94,6 +94,7 @@ jobs:
           meson install -C build-x86_64 --destdir "${GITHUB_WORKSPACE}/stage-x86_64"
           while IFS= read -r -d '' plugin; do
             lipo -create "${plugin}" "stage-x86_64/${plugin#stage/}" -output "${plugin}"
+            echo "${plugin}: $(lipo -archs "${plugin}")"
             lipo "${plugin}" -verify_arch arm64 x86_64
           done < <(find stage -name '*.dylib' -type f -print0)
           (cd stage && zip -r "${GITHUB_WORKSPACE}/scenechange-${version}-macos-universal.zip" .)

@@ -12,6 +12,7 @@ local utils = import 'utils.libsonnet';
   supported_python_versions: ['3.12', '3.13', '3.14'],
   description: 'Scene change detection plugin for VapourSynth.',
   shared_ignore+: [
+    '/build-wheel-x86_64/',
     '/build-wheel/',
     '/subprojects/*/',
     '/subprojects/.wraplock',

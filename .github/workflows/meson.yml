@@ -57,7 +57,7 @@ jobs:
     name: 'Build (macOS)'
     permissions:
       contents: 'read'
-    runs-on: '${{ matrix.os.runner }}'
+    runs-on: 'macos-15'
     steps:
       - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         with:
@@ -72,36 +72,41 @@ jobs:
         run: |
           brew install --overwrite ninja vapoursynth
           python -m pip install --upgrade meson
+      # The SIMD backend is chosen per architecture at configure time, so the
+      # x86_64 half is a separate cross build that lipo joins to the arm64 one.
       - env:
           BUILD_TYPE: '${{ matrix.build-type }}'
         name: 'Configure'
-        run: >-
-          meson setup build --buildtype "$BUILD_TYPE"
-          --prefix /usr/local -Dtests=disabled
+        run: |
+          meson setup build --buildtype "$BUILD_TYPE" \
+            --prefix /usr/local -Dtests=disabled
+          meson setup build-x86_64 --buildtype "$BUILD_TYPE" \
+            --prefix /usr/local -Dtests=disabled \
+            --cross-file tools/macos-x86_64.ini
       - name: 'Build'
-        run: 'meson compile -C build --verbose'
-      - env:
-          ARCH: '${{ matrix.os.suffix }}'
-        name: 'Package'
+        run: |
+          meson compile -C build --verbose
+          meson compile -C build-x86_64 --verbose
+      - name: 'Package'
         run: |
           version=$(meson introspect --projectinfo build | jq -r '.version')
           meson install -C build --destdir "${GITHUB_WORKSPACE}/stage"
-          (cd stage && zip -r "${GITHUB_WORKSPACE}/scenechange-${version}-macos-${ARCH}.zip" .)
+          meson install -C build-x86_64 --destdir "${GITHUB_WORKSPACE}/stage-x86_64"
+          while IFS= read -r -d '' plugin; do
+            lipo -create "${plugin}" "stage-x86_64/${plugin#stage/}" -output "${plugin}"
+            lipo -verify_arch arm64 x86_64 "${plugin}"
+          done < <(find stage -name '*.dylib' -type f -print0)
+          (cd stage && zip -r "${GITHUB_WORKSPACE}/scenechange-${version}-macos-universal.zip" .)
       - name: 'Upload artefacts'
         uses: 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         with:
           if-no-files-found: 'error'
-          name: 'scenechange-${{ matrix.build-type }}-macos-${{ matrix.os.suffix }}'
+          name: 'scenechange-${{ matrix.build-type }}-macos-universal'
           path: '${{ github.workspace }}/scenechange-*-macos-*.zip'
     strategy:
       fail-fast: false
       matrix:
         build-type: ['debug', 'release']
-        os:
-          - runner: 'macos-15'
-            suffix: 'arm64'
-          - runner: 'macos-15-intel'
-            suffix: 'x86_64'
   build-windows:
     name: 'Build (Windows)'
     permissions:

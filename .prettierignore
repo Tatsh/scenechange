@@ -44,6 +44,7 @@
 /.zprofile
 /.zshrc
 /HANDOFF.md
+/build-wheel-x86_64/
 /build-wheel/
 /build/
 /dist/

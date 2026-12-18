@@ -46,7 +46,7 @@ class TemporalSoften:
         """``core.focus2.TemporalSoften2`` bound for temporal soften processing."""
 
     @staticmethod
-    def set_props(n: int, f: Sequence[vs.VideoFrame]) -> vs.VideoFrame:  # ruff:ignore[unused-static-method-argument]
+    def set_props(n: int, f: Sequence[vs.VideoFrame]) -> vs.VideoFrame:  # ruff:ignore[unused-static-method-parameter]
         """
         Copy scene change properties from a reference frame onto a colour frame.
 
@@ -75,7 +75,7 @@ class TemporalSoften:
         self,
         clip: vs.VideoNode,
         threshold: int = 15,
-        log: str | None = None,  # ruff:ignore[unused-method-argument]
+        log: str | None = None,  # ruff:ignore[unused-method-parameter]
     ) -> vs.VideoNode:
         """
         Run scene change detection on a clip and attach the result properties.
@@ -115,8 +115,8 @@ class TemporalSoften:
         luma_threshold: int = 4,
         chroma_threshold: int = 8,
         scenechange: int = 15,
-        mode: int | None = None,  # ruff:ignore[unused-method-argument]
-        log: str | None = None,  # ruff:ignore[unused-method-argument]
+        mode: int | None = None,  # ruff:ignore[unused-method-parameter]
+        log: str | None = None,  # ruff:ignore[unused-method-parameter]
     ) -> vs.VideoNode:
         """
         Apply temporal soften, optionally preceded by scene change detection.

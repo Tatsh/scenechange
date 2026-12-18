@@ -29,7 +29,7 @@ class CustomHook(BuildHookInterface[Any]):
     target_dir = Path('vapoursynth') / 'plugins'
     """Directory the plugins are staged in, mirroring their location in ``site-packages``."""
 
-    def initialize(self, version: str, build_data: dict[str, Any]) -> None:  # ruff: ignore[unused-method-argument]
+    def initialize(self, version: str, build_data: dict[str, Any]) -> None:  # ruff: ignore[unused-method-parameter]
         """
         Build the plugins and copy them next to the VapourSynth package.
 
@@ -127,7 +127,7 @@ class CustomHook(BuildHookInterface[Any]):
             if path.is_file() and path.suffix in PLUGIN_SUFFIXES
         ]
 
-    def finalize(self, version: str, build_data: dict[str, Any], artifact_path: str) -> None:  # ruff: ignore[unused-method-argument]
+    def finalize(self, version: str, build_data: dict[str, Any], artifact_path: str) -> None:  # ruff: ignore[unused-method-parameter]
         """
         Remove the staged plugin tree once the wheel has been written.
 
